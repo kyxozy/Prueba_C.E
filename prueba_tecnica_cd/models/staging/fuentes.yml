@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: slc
+    # Regla general: cada tabla se lee de ../datos/<nombre>.parquet
+    config:
+      external_location: "../datos/{name}.parquet"
+    tables:
+      - name: oinv                  # encabezados de facturas
+      - name: inv1                  # lineas de facturas
+      - name: orin                  # encabezados de notas de credito
+      - name: rin1                  # lineas de notas de credito
+      - name: oitm                  # catalogo de productos
+      - name: oitb                  # grupos de productos
+      - name: owhs                  # bodegas
+      - name: obin                  # ubicaciones y canal
+      - name: inventario_regional   # foto diaria del inventario
+
+      # Los dos CSV no siguen la regla general por no ser parquet,
+      # asi que cada uno lleva su propia ruta
+      - name: etiquetas_train
+        config:
+          external_location: "../datos/etiquetas_train.csv"
+      - name: combos_a_predecir
+        config:
+          external_location: "../datos/combos_a_predecir.csv"

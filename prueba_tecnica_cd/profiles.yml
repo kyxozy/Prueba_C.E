@@ -1,0 +1,7 @@
+prueba_tecnica_cd:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: prueba_tecnica_cd.duckdb
+      threads: 4

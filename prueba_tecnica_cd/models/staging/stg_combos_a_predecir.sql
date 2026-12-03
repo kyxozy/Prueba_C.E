@@ -1,0 +1,1 @@
+select * from {{ source('slc', 'combos_a_predecir') }}
