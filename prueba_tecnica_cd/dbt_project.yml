@@ -37,3 +37,7 @@ models:
       +materialized: view
     final:
       +materialized: table
+vars:
+  dias_del_periodo: 21
+  horizonte_dias: 7
+  dias_minimos_de_venta: 3
