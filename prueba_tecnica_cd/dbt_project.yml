@@ -35,3 +35,5 @@ models:
       +materialized: view
     intermedio:
       +materialized: view
+    final:
+      +materialized: table

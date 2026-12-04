@@ -1,10 +1,5 @@
 -- Catalogo de productos con una sola fila por ItemCode.
--- Regla 1: cuando un ItemCode aparece dos veces, se conserva la fila con segmento real
---          y se descarta la que dice 'SIN SEGMENTO'.
--- Regla 2: el SKU esta en InvntryUom (lo indica el LEEME). Los textos que significan
---          "sin dato" se convierten en nulo.
--- Evidencia: cuaderno de exploracion, secciones "Busqueda de posibles llaves",
---            "Productos repetidos" y "Textos que podrian ser un relleno".
+
 
 WITH numeradas AS (
     SELECT
