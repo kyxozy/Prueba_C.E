@@ -1,0 +1,6 @@
+models:
+  prueba_tecnica_cd:
+    staging:
+      +materialized: view
+    intermedio:
+      +materialized: view
