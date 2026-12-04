@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_catalogo
+    columns:
+      - name: ItemCode
+        data_tests:
+          - unique
+          - not_null
