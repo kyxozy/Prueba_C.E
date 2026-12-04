@@ -1,0 +1,3 @@
+USO AI:
+
+Chat GPT estructurar mejor el sql para encontrar valores iguales sin que tengan mismo nombre las columnas 
