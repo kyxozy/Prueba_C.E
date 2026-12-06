@@ -1,0 +1,7 @@
+# Archivos auxiliares de LaTeX (se regeneran al compilar)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out

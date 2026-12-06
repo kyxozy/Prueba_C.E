@@ -1,0 +1,251 @@
+% !TEX program = lualatex
+% !TEX encoding = UTF-8
+% =============================================================================
+%  Resumen ejecutivo - Parte B: Analisis para el negocio
+%  Prueba tecnica SLC Trade
+%
+%  Se compila con LuaLaTeX (la carpeta trae un .latexmkrc que lo configura para
+%  LaTeX Workshop).
+%
+%  IMPORTANTE: este archivo no tiene numeros escritos a mano. Las cifras y los
+%  datos de las graficas vienen de la carpeta generado/, que escribe el cuaderno
+%  notebooks/analisis_para_el_negocio.ipynb (seccion 7). Para actualizar el PDF:
+%  1) dbt run   2) ejecutar el cuaderno   3) compilar este archivo.
+% =============================================================================
+\documentclass[9pt,letterpaper]{extarticle}
+
+% ---------- Pagina e idioma ---------------------------------------------------
+\usepackage[letterpaper, top=0.8cm, bottom=0.7cm, left=1.25cm, right=1.25cm]{geometry}
+\usepackage[spanish, es-nodecimaldot, es-tabla]{babel}   % es-nodecimaldot: conserva el punto decimal
+\usepackage{fontspec}
+% Tipografia sin remates TeX Gyre Heros. Se carga por nombre de archivo porque asi
+% funciona igual en TeX Live y en MiKTeX, sin depender de las fuentes del sistema.
+\setmainfont{texgyreheros}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, Scale=0.95]
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\linespread{1.04}
+
+% ---------- Graficos y cajas --------------------------------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% ---------- Colores de la marca (tomados del logo de SLC Trade) ---------------
+\definecolor{slcMarino}{HTML}{0C0C3A}       % azul marino del texto del logo
+\definecolor{slcCeleste}{HTML}{1387AA}      % azul claro de los circulos
+\definecolor{slcVerde}{HTML}{237D25}        % verde del circulo superior
+\definecolor{slcMarinoBarra}{HTML}{2F3A7A}  % marino aclarado, para barras
+\definecolor{slcGrisBarra}{HTML}{C9CFD9}    % gris de las partes "sin dato" de una barra
+\definecolor{slcFondo}{HTML}{F1F6F9}        % fondo suave para las cajas
+\definecolor{slcGris}{HTML}{5B6072}         % texto secundario
+\definecolor{slcLinea}{HTML}{D5DCE4}        % lineas finas
+\color{slcMarino}
+
+% ---------- Cifras generadas por el cuaderno ----------------------------------
+\input{generado/cifras.tex}
+\input{generado/composicion_b3.tex}
+
+% ---------- Graficas de barras ------------------------------------------------
+% Cada grafica es un archivo de generado/ con una instruccion por barra:
+%   \barra{etiqueta}{largo entre 0 y 1}{valor}{color}
+% Antes de cada grafica se fija el ancho de las etiquetas y el largo maximo.
+\newlength{\anchoetiqueta}
+\newlength{\anchobarra}
+\newlength{\altobarra}
+\setlength{\altobarra}{7.6pt}
+\newcommand{\barra}[4]{%
+  \noindent\makebox[\anchoetiqueta][l]{\fontsize{7.6}{9}\selectfont #1}%
+  \hspace{4pt}{\color{#4}\rule[-1.2pt]{#2\anchobarra}{\altobarra}}%
+  \hspace{3pt}{\fontsize{7.6}{9}\selectfont\bfseries #3}\par\vspace{1.7pt}}
+% Espacio entre grupos de barras
+\newcommand{\separadorbarras}{\vspace{2.5pt}}
+% Cuadro de color para las leyendas
+\newcommand{\muestra}[1]{{\color{#1}\rule[-0.3pt]{6pt}{6pt}}}
+
+% ---------- Estilos propios ---------------------------------------------------
+% Caja de cada pregunta: titulo en una etiqueta de color solido
+\newtcolorbox{bloque}[2][slcMarino]{%
+  enhanced, breakable=false,
+  colback=white, colframe=slcLinea, boxrule=0.5pt, arc=3pt,
+  left=8pt, right=8pt, top=11pt, bottom=4pt,
+  fontupper=\fontsize{8.7}{10.6}\selectfont,
+  title={\strut #2}, coltitle=white, fonttitle=\bfseries\fontsize{9.2}{10.5}\selectfont,
+  attach boxed title to top left={xshift=7pt, yshift=-3.2mm},
+  boxed title style={colback=#1, colframe=#1, boxrule=0pt, arc=3pt,
+                     left=6pt, right=6pt, top=0.4pt, bottom=0.4pt},
+}
+% Linea "Como se midio": define la metrica y por que se uso
+\newcommand{\metrica}[1]{{\color{slcGris}\fontsize{7.8}{9.4}\selectfont\textbf{Cómo se midió.} #1\par}\vspace{1pt}}
+% Numero destacado dentro del texto
+\newcommand{\dato}[1]{\textbf{\color{slcCeleste}#1}}
+% Nota pequena bajo la grafica, con la seccion del cuaderno donde se calcula
+\newcommand{\nota}[2]{\vspace{0.5pt}{\color{slcGris}\fontsize{6.8}{8.2}\selectfont #1\hfill Cuaderno, sección #2\par}}
+% Indicador grande de la fila superior: {color}{numero}{titulo}{explicacion}
+\newcommand{\indicador}[4]{%
+  \begin{tcolorbox}[borderline north={2.4pt}{0pt}{#1}]
+  {\color{slcGris}\fontsize{6.9}{8.2}\selectfont\bfseries\strut\MakeUppercase{#3}}\\[2pt]
+  {\fontsize{13.2}{15}\selectfont\bfseries\color{slcMarino}#2}\\[1.5pt]
+  {\color{slcGris}\fontsize{7.5}{9}\selectfont\raggedright #4\par}
+  \end{tcolorbox}}
+
+\begin{document}
+
+% ============================== ENCABEZADO ====================================
+\begin{minipage}[c]{0.245\textwidth}
+  \includegraphics[width=\linewidth]{imagenes/logo_slctrade.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.73\textwidth}\raggedleft
+  {\fontsize{15}{17}\selectfont\bfseries Resumen ejecutivo para el Gerente de Compras}\\[2pt]
+  {\color{slcGris}\fontsize{8.6}{10.5}\selectfont Inventario y rentabilidad\;·\;Guatemala\;·\;1 al 21 de agosto de 2026\;·\;montos en quetzales (Q)}
+\end{minipage}
+
+\vspace{3pt}
+{\color{slcMarino}\rule{0.60\textwidth}{1.4pt}}{\color{slcCeleste}\rule{0.22\textwidth}{1.4pt}}{\color{slcVerde}\rule{0.16\textwidth}{1.4pt}}
+\vspace{1pt}
+
+% ============================== INDICADORES ===================================
+\begin{tcbraster}[raster columns=4, raster column skip=5pt, raster equal height=rows,
+                  enhanced, colback=slcFondo, colframe=slcFondo, boxrule=0pt, arc=2pt,
+                  left=7pt, right=5pt, top=6pt, bottom=5pt]
+\indicador{slcMarino}{\VentaNetaTotal}{Venta neta en 21 días}{Facturas menos devoluciones.}
+\indicador{slcVerde}{\BunoRiesgoTotal}{Venta en riesgo en 7 días}{\BunoCombinaciones{} casos por agotarse.}
+\indicador{slcMarinoBarra}{\BtresValor}{Dinero detenido}{El \BtresPctInventario{} del inventario.}
+\indicador{slcCeleste}{\BcuatroBajoCostoTotal}{Perdido bajo el costo}{\BcuatroBajoCostoLineas{} ventas por menos de su costo.}
+\end{tcbraster}
+
+\vspace{4pt}
+
+% ============================== B1 a B4 =======================================
+\begin{tcbraster}[raster columns=2, raster column skip=6pt, raster row skip=9pt, raster equal height=rows]
+% ------------------------------ B1 --------------------------------------------
+\begin{bloque}[slcVerde]{1.\ Productos que se van a agotar pronto}
+\metrica{\emph{Días de cobertura}: para cuántos días alcanza lo que hay en bodega al ritmo de venta
+de agosto. Convierte unidades en tiempo. «Pronto» es 7 días o menos: el plazo para actuar.}
+\dato{\BunoCombinaciones} casos (un producto en una bodega) se agotan en una semana o menos y
+\dato{\BunoSinDisponible} ya están en cero. El \BunoPctTelefonia{} del dinero en riesgo es telefonía.
+
+\vspace{3pt}
+{\fontsize{7.6}{9}\selectfont\bfseries\color{slcGris}Venta que se perdería en 7 días, por producto y bodega}\par\vspace{2pt}
+\setlength{\anchoetiqueta}{124pt}\setlength{\anchobarra}{58pt}
+\input{generado/barras_b1.tex}
+\vspace{1pt}
+{\fontsize{7.4}{8.8}\selectfont\muestra{slcCeleste}\ Hay que comprar (\BunoComprarN{} casos)\hspace{9pt}\muestra{slcVerde}\ Se puede trasladar (\BunoTrasladarN{} casos)\par}
+\nota{Los 6 casos de mayor riesgo, de \BunoCombinaciones.}{1}
+\end{bloque}
+% ------------------------------ B2 --------------------------------------------
+\begin{bloque}[slcCeleste]{2.\ Productos vitales}
+\metrica{\emph{Clasificación ABC}: se ordenan los productos del que más vende al que menos. La clase A
+junta el 80\% de la venta, la B llega al 95\% y la C es el resto. Separa lo importante de lo que pesa poco.}
+Solo \dato{\BdosSkusA} de \BdosSkusTotal{} productos generan el \dato{\BdosPctVentaA} de la venta, pero
+\dato{\BdosCoberturaBajaA} de ellos tienen inventario para 7 días o menos.
+
+\vspace{3pt}
+{\fontsize{7.6}{9}\selectfont\bfseries\color{slcGris}Lo que vende cada clase frente al inventario que guarda}\par\vspace{2pt}
+\setlength{\anchoetiqueta}{96pt}\setlength{\anchobarra}{118pt}
+\input{generado/barras_b2.tex}
+\vspace{1pt}
+{\fontsize{7.4}{8.8}\selectfont\muestra{slcCeleste}\ Parte de la venta\hspace{9pt}\muestra{slcVerde}\ Parte del inventario de los productos vendidos\par}
+\nota{La clase C casi no vende y guarda tanto como la A.}{2}
+\end{bloque}
+% ------------------------------ B3 --------------------------------------------
+\begin{bloque}[slcMarinoBarra]{3.\ Dinero detenido en bodega}
+\metrica{\emph{Valor detenido}: lo que costó la mercadería que está en bodega y no se vendió en ninguna
+bodega en los 21 días. Se mide al costo: es dinero ya pagado que no se ha recuperado.}
+{\fontsize{7.6}{9}\selectfont\bfseries\color{slcGris}Inventario total: \BtresInventarioTotal}\par\vspace{2pt}
+% Barra de composicion: parte detenida (color) y resto del inventario (gris)
+\noindent{\color{slcMarinoBarra}\rule{\BtresFraccionDetenida\linewidth}{9pt}}%
+{\color{slcGrisBarra}\rule{\dimexpr\linewidth-\BtresFraccionDetenida\linewidth\relax}{9pt}}\par\vspace{1pt}
+{\fontsize{7.4}{8.8}\selectfont\muestra{slcMarinoBarra}\ Detenido: \textbf{\BtresValor{} (\BtresPctInventario)} en \BtresSkus{} productos\hfill\muestra{slcGrisBarra}\ Con venta\par}
+
+\vspace{4pt}
+{\fontsize{7.6}{9}\selectfont\bfseries\color{slcGris}Los 5 productos con más dinero detenido}\par\vspace{2pt}
+\setlength{\anchoetiqueta}{128pt}\setlength{\anchobarra}{72pt}
+\input{generado/barras_b3.tex}
+\nota{Los 2 primeros suman \BtresDosPrimeros{} (\BtresPctDosPrimeros).}{3}
+\end{bloque}
+% ------------------------------ B4 --------------------------------------------
+\begin{bloque}[slcMarino]{4.\ Dónde se gana y dónde se pierde}
+\metrica{\emph{Utilidad}: venta menos costo; dice dónde está el dinero. \emph{Margen}: qué parte de cada
+quetzal vendido queda como ganancia; dice qué tan sano es el negocio. Se necesitan las dos.}
+Los teléfonos a distribuidores son los que más ganan, con un margen de solo
+\dato{\BcuatroMargenTelDisty}. En tiendas el margen es de \dato{\BcuatroMargenTelRetail}.
+
+\vspace{3pt}
+{\fontsize{7.6}{9}\selectfont\bfseries\color{slcGris}Utilidad por grupo de artículo y canal}\par\vspace{2pt}
+\setlength{\anchoetiqueta}{110pt}\setlength{\anchobarra}{44pt}
+\input{generado/barras_b4.tex}
+\vspace{1pt}
+{\fontsize{8}{9.6}\selectfont\textbf{Dónde se pierde:} \BcuatroBajoCostoTotal{} en ventas por debajo del costo; el
+\BcuatroPctBajoCostoTelDisty{} es de teléfonos a distribuidores.\par}
+\nota{Las 5 combinaciones confiables que más ganan.}{4}
+\end{bloque}
+\end{tcbraster}
+
+\vspace{2pt}
+
+% ============================== CONFIABILIDAD =================================
+\begin{tcolorbox}[enhanced, colback=white, colframe=slcLinea, boxrule=0.5pt, arc=2pt,
+                  left=7pt, right=7pt, top=3pt, bottom=3pt]
+{\fontsize{7.8}{9.4}\selectfont
+\textbf{Resultados que no son confiables y por qué.} De \BcuatroCombinaciones{} combinaciones de grupo
+y canal, \BcuatroNoConfiables{} no deben usarse para decidir: (a) no dicen de qué producto o canal son
+(casi todas devoluciones, que restan \BcuatroSinGrupo); (b) la venta no tiene costo registrado, como en
+servicios; (c) son entregas casi gratuitas (garantías, promocionales), que son un gasto y no una venta;
+(d) tienen menos de 30 operaciones. Son muchas, pero mueven muy poco dinero.}
+\end{tcolorbox}
+
+\vspace{2pt}
+
+% ============================== B5: ACCIONES ==================================
+{\bfseries\fontsize{10.5}{12}\selectfont 5.\ Tres acciones para la próxima semana}\hspace{6pt}%
+{\color{slcGris}\fontsize{7.6}{9}\selectfont Los montos miden cosas distintas y no deben sumarse.\hfill Cuaderno, sección 5}
+
+\vspace{2pt}
+\begin{tcbraster}[raster columns=3, raster column skip=5pt, raster equal height=rows,
+                  enhanced, colback=slcFondo, colframe=slcFondo, boxrule=0pt, arc=2pt,
+                  left=8pt, right=8pt, top=5pt, bottom=5pt,
+                  fontupper=\fontsize{8}{9.6}\selectfont\raggedright]
+\begin{tcolorbox}[borderline north={2.4pt}{0pt}{slcVerde}]
+{\color{slcGris}\fontsize{7.2}{8.8}\selectfont\bfseries ACCIÓN 1\;·\;VENTA QUE SE PROTEGE}\\[1pt]
+{\fontsize{14}{16}\selectfont\bfseries\color{slcMarino}\BcincoAccionUnoMonto}\\[2pt]
+\textbf{Reabastecer lo que se agota esta semana.} Primero trasladar desde otro centro de
+distribución, que no cuesta dinero (\BunoTrasladarMonto). Después comprar lo que no se puede
+trasladar (\BunoComprarMonto). Seguir el orden de la lista.
+\end{tcolorbox}
+\begin{tcolorbox}[borderline north={2.4pt}{0pt}{slcMarinoBarra}]
+{\color{slcGris}\fontsize{7.2}{8.8}\selectfont\bfseries ACCIÓN 2\;·\;DINERO QUE SE LIBERA}\\[1pt]
+{\fontsize{14}{16}\selectfont\bfseries\color{slcMarino}\BcincoAccionDosMonto}\\[2pt]
+\textbf{Decidir el destino de los 10 productos detenidos de mayor valor} (el
+\BcincoAccionDosPct{} del total). Confirmar si están reservados o son un lanzamiento. Si no tienen
+salida: promoción, venta a un distribuidor o devolución, y no comprar más.
+\end{tcolorbox}
+\begin{tcolorbox}[borderline north={2.4pt}{0pt}{slcCeleste}]
+{\color{slcGris}\fontsize{7.2}{8.8}\selectfont\bfseries ACCIÓN 3\;·\;PÉRDIDA QUE SE EVITA}\\[1pt]
+{\fontsize{14}{16}\selectfont\bfseries\color{slcMarino}\BcincoAccionTresMonto}\\[2pt]
+\textbf{Revisar los teléfonos vendidos a distribuidores por debajo del costo.} Casi la mitad
+(\BcuatroCasiGratisMonto) viene de \BcuatroCasiGratisUnidades{} teléfonos facturados a menos del
+10\% de su costo. Confirmar si fue autorizado o un error y fijar una regla de aprobación.
+\end{tcolorbox}
+\end{tcbraster}
+
+\vfill
+% ============================== PIE DE PAGINA =================================
+\begin{minipage}{\textwidth}
+{\color{slcLinea}\rule{\textwidth}{0.4pt}}\\[1pt]
+{\color{slcGris}\fontsize{6.8}{8.4}\selectfont
+\textbf{A tener en cuenta.} Solo hay 21 días de historia: el análisis sirve para decidir la próxima semana, no
+para planificar el año. Los productos por agotarse se calculan con los que se vendieron en 3 días o
+más (en los 21 días); los pedidos grandes y aislados de distribuidores se vigilan por pedido. La ganancia es bruta.
+\textbf{Origen de los números.} Ninguna cifra ni gráfica se hizo a mano: todas se calculan en
+\texttt{notebooks/analisis\_para\_el\_negocio.ipynb}; su sección 7 lista cada número y dónde se obtiene.}
+\end{minipage}
+
+\end{document}
