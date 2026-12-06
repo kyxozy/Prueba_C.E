@@ -43,3 +43,4 @@ vars:
   dias_minimos_de_venta: 3
   corte_clase_a: 80
   corte_clase_b: 95
+  minimo_lineas_confiable : 30
