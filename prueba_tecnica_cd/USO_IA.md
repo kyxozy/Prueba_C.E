@@ -1,6 +1,4 @@
 # Uso de inteligencia artificial
-
-> **Nota para mí antes de entregar:** 
 ## Herramientas
 
 | Herramienta | Para qué la usé |
@@ -46,4 +44,4 @@ Debo verificarlos por mi cuenta antes de entregar y dejar aquí solo los que com
 - Reescribí varios textos del cuaderno de la Parte B que no reflejaban cómo lo explico yo.
 - El cuaderno se cerraba al graficar en mi computadora; se cambió para que funcione sin
   `matplotlib`.
-- *(Completar: decisiones del modelo o del análisis que revisé y cambié.)*
+
