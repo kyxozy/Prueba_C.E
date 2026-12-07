@@ -2,9 +2,10 @@ version: 2
 
 sources:
   - name: slc
-    # Regla general: cada tabla se lee de ../datos/<nombre>.parquet
+    # Regla general: cada tabla se lee de datos/<nombre>.parquet.
+    # La ruta es relativa a la carpeta del proyecto, que es desde donde se ejecuta dbt.
     config:
-      external_location: "../datos/{name}.parquet"
+      external_location: "datos/{name}.parquet"
     tables:
       - name: oinv                  # encabezados de facturas
       - name: inv1                  # lineas de facturas
@@ -20,7 +21,7 @@ sources:
       # asi que cada uno lleva su propia ruta
       - name: etiquetas_train
         config:
-          external_location: "../datos/etiquetas_train.csv"
+          external_location: "datos/etiquetas_train.csv"
       - name: combos_a_predecir
         config:
-          external_location: "../datos/combos_a_predecir.csv"
+          external_location: "datos/combos_a_predecir.csv"

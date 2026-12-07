@@ -1,0 +1,17 @@
+# Construccion de las tablas (Partes A y B)
+dbt-duckdb
+duckdb
+
+# Analisis y notebooks
+pandas
+numpy
+pyarrow          # lectura de los parquet en scripts/ventas.py
+pyyaml           # lectura de los parametros de dbt_project.yml en el notebook de la Parte B
+ipykernel        # ejecucion de los notebooks
+
+# Modelo predictivo (Parte C)
+scikit-learn
+
+# Graficas del notebook de la Parte B. Es opcional: si no esta o falla,
+# el notebook se ejecuta igual, sin graficas.
+matplotlib
