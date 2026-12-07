@@ -39,9 +39,3 @@ Debo verificarlos por mi cuenta antes de entregar y dejar aquí solo los que com
 - Las filas repetidas del inventario no son copias exactas: es el mismo SKU bajo dos grupos de
   artículo (regular y promocional).
 
-## Qué corregí o cambié de lo que me propuso
-
-- Reescribí varios textos del cuaderno de la Parte B que no reflejaban cómo lo explico yo.
-- El cuaderno se cerraba al graficar en mi computadora; se cambió para que funcione sin
-  `matplotlib`.
-
